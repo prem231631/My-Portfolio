@@ -1,45 +1,77 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
-@import "tailwindcss";
-
-@theme {
-  --font-sans: "DM Sans", sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-mono: "DM Mono", monospace;
-
-  --color-paper: #f7f7f2;
-  --color-ink: #20251f;
-  --color-muted: #777b72;
-  --color-line: #dedfd6;
-  --color-olive: #596c4e;
-  --color-olive-light: #e9ede3;
-}
+/* =========================================
+   GLOBAL DESIGN TOKENS
+========================================= */
 
 :root {
-  font-family: "DM Sans", sans-serif;
-  color: #20251f;
-  background: #f7f7f2;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-optical-sizing: auto;
-  scroll-behavior: smooth;
+  /* Colours */
+  --color-paper: #f7f7f2;
+  --color-paper-dark: #f0f0e9;
+  --color-ink: #20251f;
+  --color-muted: #777b72;
+  --color-olive: #596c4e;
+  --color-olive-light: #e9ede3;
+  --color-border: #dedfd6;
+  --color-white: #ffffff;
+  --color-error: #b54747;
+
+  /* Typography */
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-mono: 'DM Mono', monospace;
+
+  /* Layout */
+  --container-width: 1440px;
+  --container-padding: 80px;
+
+  /* Spacing */
+  --section-spacing: 120px;
+  --content-gap: 48px;
+
+  /* Borders */
+  --border-width: 1px;
+  --border-radius: 2px;
+
+  /* Transitions */
+  --transition-fast: 180ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 600ms ease;
 }
 
-* {
+/* =========================================
+   RESET
+========================================= */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-body,
 button,
-a {
-  font-family: "DM Sans", sans-serif;
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 button,
@@ -47,22 +79,109 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+button {
+  cursor: pointer;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-button {
-  cursor: pointer;
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-ink);
+  font-weight: 500;
 }
 
 ::selection {
-  color: #fff;
-  background: #596c4e;
+  color: var(--color-white);
+  background-color: var(--color-olive);
 }
 
-section {
-  scroll-margin-top: 100px;
+/* =========================================
+   GLOBAL UTILITIES
+========================================= */
+
+#root {
+  min-height: 100vh;
+}
+
+.container {
+  width: min(
+    calc(100% - var(--container-padding) * 2),
+    var(--container-width)
+  );
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-spacing);
+}
+
+.section--alternate {
+  background-color: var(--color-paper-dark);
+}
+
+.eyebrow {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.editorial-heading {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.muted-text {
+  color: var(--color-muted);
+}
+
+.accent-text {
+  color: var(--color-olive);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,6 +190,31 @@ section {
   *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  :root {
+    --container-padding: 48px;
+    --section-spacing: 90px;
+    --content-gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --container-padding: 24px;
+    --section-spacing: 72px;
+    --content-gap: 28px;
+  }
+
+  body {
+    font-size: 14px;
   }
 }
