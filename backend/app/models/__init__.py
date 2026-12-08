@@ -5,6 +5,7 @@ from app.models.educations import Education
 from app.models.skill_category import SkillCategory
 from app.models.skill import Skill
 from app.models.project import Project
+from app.models.project_technology import ProjectTechnology
 
 __all__ = ["User", 
            "Profile",
@@ -12,4 +13,5 @@ __all__ = ["User",
            "Education",
            "SkillCategory",
            "Skill",
-           "Project"]
+           "Project",
+           "ProjectTechnology"]
