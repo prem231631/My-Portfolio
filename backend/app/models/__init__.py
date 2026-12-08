@@ -3,10 +3,12 @@ from app.models.profile import Profile
 from app.models.experiences import Experience
 from app.models.educations import Education
 from app.models.skill_category import SkillCategory
+from app.models.skill import Skill
 
 
 __all__ = ["User", 
            "Profile",
            "Experience",
            "Education",
-           "SkillCategory"]
+           "SkillCategory",
+           "Skill"]
