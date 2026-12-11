@@ -1,30 +1,26 @@
 
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_admin
 from app.core.config import settings
-from app.core.security import (
-    create_access_token,
-    verify_password,
-)
+from app.core.limiter import limiter
+from app.core.security import create_access_token, verify_password
 from app.db.session import get_db
 from app.models.user import User
-from app.schemas.auth import (
-    AdminLogin,
-    AdminResponse,
-    TokenResponse,
-)
+from app.schemas.auth import AdminLogin, AdminResponse, TokenResponse
 
 
 router = APIRouter()
 
 
 @router.post("/login", response_model=TokenResponse)
+@limiter.limit("5/minute")
 def login(
+    request: Request,
     credentials: AdminLogin,
     db: Session = Depends(get_db),
 ):
