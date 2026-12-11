@@ -7,7 +7,7 @@ from app.models.skill import Skill
 from app.models.project import Project
 from app.models.project_technology import ProjectTechnology
 from app.models.resume import Resume
-
+from app.models.certification import Certification
 __all__ = ["User", 
            "Profile",
            "Experience",
@@ -15,5 +15,6 @@ __all__ = ["User",
            "SkillCategory",
            "Skill",
            "Project",
-           "ProjectTechnology"
-           "Resume"]
+           "ProjectTechnology",
+           "Resume",
+           "Certification"]
