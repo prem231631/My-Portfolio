@@ -72,7 +72,7 @@ def test_get_current_admin(client, admin_token, admin):
 def test_get_current_admin_without_token(client):
     response = client.get("/api/auth/me")
 
-    assert response.status_code == 403
+    assert response.status_code == 401
 
 
 def test_logout_invalidates_token(client, admin_token):

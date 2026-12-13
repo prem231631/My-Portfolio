@@ -1,9 +1,11 @@
 
+from itertools import count
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import sessionmaker
 
 from app.core.config import settings
 from app.core.security import hash_password
@@ -12,7 +14,7 @@ from app.main import app
 from app.models import User
 
 
-# Always use the dedicated test database.
+# Use a dedicated test database.
 test_database_url = make_url(settings.DATABASE_URL).set(
     database="portfolio_test_db"
 )
@@ -28,6 +30,10 @@ TestingSessionLocal = sessionmaker(
     autocommit=False,
     join_transaction_mode="create_savepoint",
 )
+
+# Give each test a separate client IP so rate limits don't
+# interfere with unrelated tests.
+_client_ip_counter = count(1)
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -62,7 +68,13 @@ def client(db):
 
     app.dependency_overrides[get_db] = override_get_db
 
-    with TestClient(app) as test_client:
+    client_number = next(_client_ip_counter)
+    test_ip = f"192.0.2.{client_number}"
+
+    with TestClient(
+        app,
+        client=(test_ip, 50000),
+    ) as test_client:
         yield test_client
 
     app.dependency_overrides.clear()
