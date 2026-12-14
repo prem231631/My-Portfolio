@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Response, status
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -37,10 +37,19 @@ def validated_update_values(
         for column in model.__table__.columns
     }
 
-    validated = schema.model_validate({
-        **current_values,
-        **changes,
-    })
+    try:
+        validated = schema.model_validate({
+            **current_values,
+            **changes,
+        })
+    except ValidationError as exc:
+        messages = "; ".join(
+            error["msg"] for error in exc.errors()
+        )
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=messages,
+        ) from exc
 
     values = validated.model_dump()
 
@@ -54,7 +63,6 @@ def validated_update_values(
             values[field] = str(values[field])
 
     return values
-
 
 def create_values(payload: BaseModel) -> dict:
     values = payload.model_dump()
