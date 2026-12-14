@@ -5,10 +5,11 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app.api.routes.auth import router as auth_router
+from app.api.routes.portfolio import router as portfolio_router
+from app.api.routes.admin_portfolio import router as admin_portfolio_router
 from app.core.config import settings
 from app.core.limiter import limiter
 
-from app.api.routes.portfolio import router as portfolio_router
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -40,11 +41,16 @@ app.include_router(
     tags=["Authentication"],
 )
 
-#Portfolio routes
 app.include_router(
     portfolio_router,
     prefix="/api/portfolio",
     tags=["Portfolio"],
+)
+
+app.include_router(
+    admin_portfolio_router,
+    prefix="/api/admin/portfolio",
+    tags=["Admin Portfolio"],
 )
 
 
