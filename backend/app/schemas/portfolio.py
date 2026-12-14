@@ -53,9 +53,11 @@ class ExperienceResponse(ORMResponse):
 
 class SkillResponse(ORMResponse):
     id: int
+    category_id: int
     name: str
     proficiency: str | None
     display_order: int
+    is_published: bool
 
 
 class SkillCategoryResponse(ORMResponse):
@@ -64,6 +66,7 @@ class SkillCategoryResponse(ORMResponse):
     slug: str
     description: str | None
     display_order: int
+    is_published: bool
     skills: list[SkillResponse]
 
 
