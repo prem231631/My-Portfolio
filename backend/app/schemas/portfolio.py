@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr
 class ORMResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
+
 class ProfileResponse(ORMResponse):
     id: int
     full_name: str
@@ -18,6 +19,8 @@ class ProfileResponse(ORMResponse):
     website_url: str | None
     profile_image_url: str | None
     is_available: bool
+    is_published: bool
+
 
 class EducationResponse(ORMResponse):
     id: int
@@ -31,6 +34,8 @@ class EducationResponse(ORMResponse):
     grade: str | None
     description: str | None
     display_order: int
+    is_published: bool
+
 
 class ExperienceResponse(ORMResponse):
     id: int
@@ -43,12 +48,15 @@ class ExperienceResponse(ORMResponse):
     is_current: bool
     description: str | None
     display_order: int
+    is_published: bool
+
 
 class SkillResponse(ORMResponse):
     id: int
     name: str
     proficiency: str | None
     display_order: int
+
 
 class SkillCategoryResponse(ORMResponse):
     id: int
@@ -58,10 +66,12 @@ class SkillCategoryResponse(ORMResponse):
     display_order: int
     skills: list[SkillResponse]
 
+
 class ProjectTechnologyResponse(ORMResponse):
     id: int
     name: str
     display_order: int
+
 
 class ProjectResponse(ORMResponse):
     id: int
@@ -76,6 +86,7 @@ class ProjectResponse(ORMResponse):
     display_order: int
     technologies: list[ProjectTechnologyResponse]
 
+
 class CertificationResponse(ORMResponse):
     id: int
     title: str
@@ -84,6 +95,7 @@ class CertificationResponse(ORMResponse):
     credential_url: str | None
     description: str | None
     display_order: int
+
 
 class ResumeResponse(ORMResponse):
     id: int
