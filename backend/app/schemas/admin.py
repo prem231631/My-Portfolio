@@ -123,3 +123,42 @@ class ExperienceUpdate(AdminInput):
     description: str | None = None
     display_order: int | None = None
     is_published: bool | None = None
+
+# -------------------------
+# Skill Categories
+# -------------------------
+
+class SkillCategoryCreate(AdminInput):
+    name: str = Field(min_length=1, max_length=150)
+    slug: str = Field(min_length=1, max_length=150)
+    description: str | None = None
+    display_order: int = 0
+    is_published: bool = True
+
+
+class SkillCategoryUpdate(AdminInput):
+    name: str | None = Field(default=None, min_length=1, max_length=150)
+    slug: str | None = Field(default=None, min_length=1, max_length=150)
+    description: str | None = None
+    display_order: int | None = None
+    is_published: bool | None = None
+
+
+# -------------------------
+# Skills
+# -------------------------
+
+class SkillCreate(AdminInput):
+    category_id: int = Field(gt=0)
+    name: str = Field(min_length=1, max_length=150)
+    proficiency: str | None = Field(default=None, max_length=50)
+    display_order: int = 0
+    is_published: bool = True
+
+
+class SkillUpdate(AdminInput):
+    category_id: int | None = Field(default=None, gt=0)
+    name: str | None = Field(default=None, min_length=1, max_length=150)
+    proficiency: str | None = Field(default=None, max_length=50)
+    display_order: int | None = None
+    is_published: bool | None = None
